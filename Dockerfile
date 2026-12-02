@@ -99,6 +99,4 @@ ENV APP_ENV=production \
 
 EXPOSE 10000
 
-USER www-data
-
 CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]
