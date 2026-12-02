@@ -6,28 +6,40 @@ use App\Models\AttendanceRecord;
 use App\Models\Donation;
 use App\Models\Member;
 use Carbon\Carbon;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class DashboardController extends Controller
 {
-    public function __invoke(): Response
+    public function __invoke(Request $request): Response|RedirectResponse
     {
+        $user = $request->user();
+        if ($user && $user->isMemberRole()) {
+            return redirect()->route('portal.overview');
+        }
+
         $now = now();
-        $showDonations = (bool) config('features.donations');
+        $showDonations = (bool) config('features.giving')
+            && $user
+            && ($user->hasPermission('view_finance_dashboard') || $user->hasGivingPermission('view_aggregate_giving'));
+
         $months = collect(range(5, 0))->map(fn ($i) => $now->copy()->subMonths($i)->startOfMonth());
         $membershipTrend = $months->map(fn (Carbon $month) => [
             'label' => $month->format('M'),
             'value' => Member::where('join_date', '<=', $month->copy()->endOfMonth())->count(),
         ]);
+
         $donationTrend = $showDonations
             ? $months->map(fn (Carbon $month) => [
                 'label' => $month->format('M'),
                 'value' => (float) Donation::whereBetween('donation_date', [$month, $month->copy()->endOfMonth()])
-                    ->where('status', 'completed')
+                    ->settled()
                     ->sum('amount'),
             ])
             : collect();
+
         $attendance = AttendanceRecord::where('attendance_date', '>=', $now->copy()->subDays(30));
         $activeMembers = Member::where('status', 'active')->count();
         $attendanceRate = $activeMembers > 0
@@ -36,6 +48,9 @@ class DashboardController extends Controller
 
         return Inertia::render('Dashboard', [
             'showDonations' => $showDonations,
+            'financeOperationalStatus' => ($user && $user->isAdmin())
+                ? 'Finance module active (restricted to Finance roles)'
+                : null,
             'metrics' => [
                 'members' => Member::count(),
                 'activeMembers' => $activeMembers,
@@ -43,9 +58,9 @@ class DashboardController extends Controller
                 'attendanceRate' => $attendanceRate,
                 'givingYtd' => $showDonations
                     ? (float) Donation::whereYear('donation_date', $now->year)
-                        ->where('status', 'completed')
+                        ->settled()
                         ->sum('amount')
-                    : 0,
+                    : null,
             ],
             'membershipTrend' => $membershipTrend,
             'donationTrend' => $donationTrend,

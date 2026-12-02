@@ -22,8 +22,10 @@ class UserInvitation extends Model
     }
 
     protected $fillable = [
+        'member_id',
         'email',
         'role',
+        'giving_permissions',
         'token_hash',
         'status',
         'invited_by',
@@ -32,14 +34,22 @@ class UserInvitation extends Model
         'revoked_at',
         'last_sent_at',
         'send_count',
+        'delivery_status',
+        'delivery_error',
     ];
 
     protected $casts = [
+        'giving_permissions' => 'array',
         'expires_at' => 'datetime',
         'accepted_at' => 'datetime',
         'revoked_at' => 'datetime',
         'last_sent_at' => 'datetime',
     ];
+
+    public function member(): BelongsTo
+    {
+        return $this->belongsTo(Member::class);
+    }
 
     public function invitedByUser(): BelongsTo
     {

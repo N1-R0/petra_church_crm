@@ -1,0 +1,600 @@
+/* Petra administration workspace
+   Scoped to the redesigned Admin pages so Audit Logs remains untouched. */
+
+.admin-page {
+    --admin-ink: var(--text);
+    --admin-soft: var(--surface-2);
+    --admin-line: var(--line);
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+}
+
+.admin-page .page-heading {
+    margin-bottom: 0;
+    padding: 24px;
+    align-items: center;
+    border: 1px solid var(--admin-line);
+    border-radius: 16px;
+    background:
+        linear-gradient(135deg, color-mix(in srgb, var(--surface) 94%, var(--text) 6%), var(--surface));
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    position: relative;
+}
+
+.admin-page .page-heading::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--text);
+}
+
+.admin-page .page-heading > div:first-child {
+    max-width: 780px;
+}
+
+.admin-page .page-heading h2 {
+    margin-bottom: 7px;
+}
+
+.admin-page .page-heading p:last-child {
+    max-width: 760px;
+    line-height: 1.65;
+}
+
+.admin-page .action-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.admin-page .btn {
+    min-height: 40px;
+    border-radius: 9px;
+}
+
+.admin-page .btn-xs {
+    min-height: 32px;
+    padding: 6px 10px;
+    font-size: 0.74rem;
+}
+
+/* Panels and cards */
+.admin-page .panel,
+.admin-page .card {
+    min-width: 0;
+    border: 1px solid var(--admin-line);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.admin-page .panel {
+    padding: 20px;
+}
+
+.admin-page .panel-header,
+.admin-page .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.admin-page .panel-header h2,
+.admin-page .panel-header h3,
+.admin-page .card-head h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.admin-page .subpanel {
+    padding: 15px;
+    border: 1px solid var(--admin-line);
+    border-radius: 11px;
+    background: var(--admin-soft);
+}
+
+.admin-page .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.admin-page .stat-card {
+    padding: 19px;
+    position: relative;
+    overflow: hidden;
+}
+
+.admin-page .stat-card::after,
+.admin-page .kpi::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: var(--text);
+    opacity: 0.88;
+}
+
+.admin-page .stat-card > strong {
+    overflow-wrap: anywhere;
+}
+
+.admin-page .kpi-grid {
+    margin: 0;
+}
+
+.admin-page .kpi {
+    position: relative;
+    min-height: 132px;
+    overflow: hidden;
+}
+
+.admin-page .kpi i {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--line);
+}
+
+.admin-page .split-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Finance charts and lists */
+.admin-page .bar-chart {
+    min-height: 246px;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(22px, 1fr));
+    align-items: end;
+    gap: 8px;
+    padding: 18px 4px 0;
+}
+
+.admin-page .bar-column {
+    min-width: 0;
+    height: 214px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.admin-page .bar-column .bar-track {
+    width: min(34px, 82%);
+    height: 180px;
+    display: flex;
+    align-items: flex-end;
+    border-radius: 7px 7px 3px 3px;
+    background: var(--admin-soft);
+    overflow: hidden;
+}
+
+.admin-page .bar-fill {
+    width: 100%;
+    min-height: 6px;
+    border-radius: 7px 7px 0 0;
+    background: var(--text);
+}
+
+.admin-page .bar-column > span {
+    color: var(--muted);
+    font-size: 0.66rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin-page .stack-list {
+    display: grid;
+}
+
+.admin-page .list-row {
+    min-width: 0;
+    padding: 13px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-top: 1px solid var(--admin-line);
+}
+
+.admin-page .list-row:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.admin-page .list-row:last-child {
+    padding-bottom: 0;
+}
+
+.admin-page .list-row > div,
+.admin-page .list-row > span {
+    min-width: 0;
+}
+
+.admin-page .list-row > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.admin-page .list-row span,
+.admin-page .muted-line,
+.admin-page .table-sub {
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.admin-page .table-sub {
+    display: block;
+    margin-top: 3px;
+}
+
+.admin-page .empty-line {
+    margin: 0;
+    padding: 28px 12px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.admin-page .empty-state {
+    min-height: 190px;
+    padding: 34px 20px;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 6px;
+    border: 1px dashed var(--admin-line);
+    border-radius: 12px;
+    background: var(--admin-soft);
+    text-align: center;
+}
+
+.admin-page .empty-state h3,
+.admin-page .empty-state p {
+    margin: 0;
+}
+
+.admin-page .empty-state p {
+    color: var(--muted);
+}
+
+.admin-page .text-link {
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Filters and tabs */
+.admin-page .toolbar {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(135px, 1fr)) auto;
+    gap: 10px;
+    align-items: end;
+    padding: 14px;
+    border: 1px solid var(--admin-line);
+    border-radius: 11px;
+    background: var(--admin-soft);
+}
+
+.admin-page .toolbar input,
+.admin-page .toolbar select {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid var(--admin-line);
+    border-radius: 8px;
+    outline: 0;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.admin-page .toolbar :is(input, select):focus,
+.admin-page .form-stack :is(input, select, textarea):focus,
+.admin-page .input:focus {
+    border-color: var(--text);
+    box-shadow: 0 0 0 3px var(--brand-focus);
+}
+
+.admin-page .pill-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px;
+    overflow-x: auto;
+    border: 1px solid var(--admin-line);
+    border-radius: 12px;
+    background: var(--admin-soft);
+}
+
+.admin-page .pill {
+    min-height: 38px;
+    padding: 8px 14px;
+    flex: 0 0 auto;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.admin-page .pill:hover {
+    color: var(--text);
+}
+
+.admin-page .pill.active {
+    background: var(--text);
+    color: var(--surface);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.admin-page .filters {
+    margin: 0;
+    border-radius: 13px;
+    box-shadow: none;
+}
+
+/* Data tables */
+.admin-page .table-card,
+.admin-page .panel:has(.table-wrap) {
+    overflow: hidden;
+}
+
+.admin-page .panel:has(.table-wrap) .table-wrap {
+    margin-right: -20px;
+    margin-bottom: -20px;
+    margin-left: -20px;
+}
+
+.admin-page .panel:has(.table-wrap) > .toolbar + .table-wrap,
+.admin-page .panel:has(.table-wrap) > .empty-state + .table-wrap {
+    margin-top: 0;
+}
+
+.admin-page .table-wrap {
+    scrollbar-color: color-mix(in srgb, var(--text) 30%, transparent) transparent;
+}
+
+.admin-page table {
+    min-width: 900px;
+}
+
+.admin-page th {
+    height: 44px;
+    background: var(--admin-soft);
+    color: var(--muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.075em;
+}
+
+.admin-page td {
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+.admin-page td p {
+    margin: 0;
+}
+
+.admin-page tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.admin-page code {
+    padding: 3px 6px;
+    border: 1px solid var(--admin-line);
+    border-radius: 6px;
+    background: var(--admin-soft);
+    color: var(--text);
+    font-size: 0.72rem;
+}
+
+.admin-page .member-cell .avatar {
+    border-radius: 50%;
+    background: var(--text);
+    color: var(--surface);
+}
+
+/* Forms */
+.admin-page .form-stack {
+    gap: 18px;
+}
+
+.admin-page .form-stack label:not(.checkbox-row) > span:first-child,
+.admin-page .field > span:first-child {
+    color: var(--text);
+    font-size: 0.76rem;
+    font-weight: 800;
+}
+
+.admin-page .form-stack input:not([type='checkbox']),
+.admin-page .form-stack select,
+.admin-page .form-stack textarea,
+.admin-page .input {
+    border-color: var(--admin-line);
+    background: var(--surface);
+}
+
+.admin-page .form-stack input:disabled,
+.admin-page .form-stack select:disabled,
+.admin-page .input:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    background: var(--admin-soft);
+}
+
+.admin-page .form-actions {
+    padding-top: 16px;
+    border-top: 1px solid var(--admin-line);
+}
+
+.admin-page .checkbox-row {
+    padding: 3px 0;
+}
+
+.admin-page .checkbox-row input,
+.admin-page .check input {
+    accent-color: var(--text);
+}
+
+.admin-page .check {
+    padding: 11px 12px;
+    border: 1px solid var(--admin-line);
+    border-radius: 9px;
+    background: var(--admin-soft);
+}
+
+/* Finance notices and entry form */
+.admin-page .alert-info {
+    margin: 0;
+    border-color: color-mix(in srgb, var(--info) 28%, transparent);
+    background: var(--info-bg);
+    color: var(--info);
+}
+
+.admin-page .contribution-entry-card {
+    width: min(920px, 100%);
+    max-width: none !important;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.admin-page .contribution-entry-card::before {
+    content: 'FINANCE ENTRY · RESTRICTED WORKSPACE';
+    display: block;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--admin-line);
+    color: var(--muted);
+    font-size: 0.67rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+/* Modals */
+.admin-page + .modal-backdrop,
+.admin-page .modal-backdrop {
+    backdrop-filter: blur(4px);
+}
+
+.admin-page .modal,
+.admin-page .modal-card {
+    border-radius: 16px;
+    border: 1px solid var(--admin-line);
+    background: var(--surface);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.32);
+}
+
+.admin-page .modal-card h2 {
+    margin-bottom: 6px;
+    font-size: 1.25rem;
+}
+
+/* Dark-mode polish */
+.dark .admin-page .stat-card::after,
+.dark .admin-page .kpi::after,
+.dark .admin-page .bar-fill {
+    background: #f5f5f5;
+}
+
+/* Responsive layouts */
+@media (max-width: 1240px) {
+    .admin-page .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-page .toolbar {
+        grid-template-columns: repeat(3, minmax(145px, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .admin-page .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-page .page-heading .action-row,
+    .admin-page .page-heading > .action-row {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .admin-page .split-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-page .bar-chart {
+        overflow-x: auto;
+        grid-template-columns: repeat(12, minmax(34px, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .admin-page .toolbar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .admin-page .toolbar .btn {
+        grid-column: 1 / -1;
+    }
+
+    .admin-page .panel-header,
+    .admin-page .card-head {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 560px) {
+    .admin-page {
+        gap: 15px;
+    }
+
+    .admin-page .page-heading,
+    .admin-page .panel,
+    .admin-page .contribution-entry-card {
+        padding: 17px;
+    }
+
+    .admin-page .stat-grid,
+    .admin-page .kpi-grid,
+    .admin-page .toolbar,
+    .admin-page .form-grid-2,
+    .admin-page .form-grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-page .page-heading .btn,
+    .admin-page .page-heading .action-row,
+    .admin-page .page-heading .action-row > * {
+        width: 100%;
+    }
+
+    .admin-page .panel:has(.table-wrap) .table-wrap {
+        margin-right: -17px;
+        margin-bottom: -17px;
+        margin-left: -17px;
+    }
+
+    .admin-page .form-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .admin-page .form-actions .btn {
+        width: 100%;
+    }
+}

@@ -20,10 +20,12 @@ class UserInvitationMail extends Mailable
     {
         $acceptUrl = route('invitation.accept', ['token' => $this->token]);
 
-        return $this->subject('Your MFM Youth Church CRM invitation')
+        return $this->subject('Your Petra Church CRM invitation')
             ->markdown('emails.user-invitation', [
                 'acceptUrl' => $acceptUrl,
                 'role' => $this->invitation->role,
+                'expiresAt' => $this->invitation->expires_at?->format('F j, Y \a\t g:i A') ?? '48 hours',
+                'supportEmail' => config('app.support_email', 'finance@petrachurch.org'),
             ]);
     }
 }

@@ -11,7 +11,7 @@ class AuditLogController extends Controller
 {
     public function index(Request $request)
     {
-        abort_unless($request->user()?->role === 'admin', 403);
+        abort_unless($request->user()?->hasPermission('view_audit_log'), 403);
 
         $logs = AuditLog::query()
             ->with('user:id,name,email')

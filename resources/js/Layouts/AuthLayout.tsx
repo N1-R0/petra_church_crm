@@ -8,14 +8,17 @@ export default function AuthLayout({ title, children }: { title: string; childre
             <main className="auth-page">
                 <div className="auth-shell">
                     <div className="auth-brand">
-                        <img src="/images/mfm-youth-logo.png" alt="MFM Youth Church logo" />
+                        <img
+                            src="/images/petra-logo.png"
+                            alt="Petra logo"
+                        />
                         <div>
-                            <strong>MFM Youth Church CRM</strong>
-                            <small>Ogba Youth Church</small>
+                            <strong>Petra Church CRM</strong>
+                            <small>Petra Church</small>
                         </div>
                     </div>
                     {children}
-                    <p className="auth-footer">MFM Youth Church CRM · Ogba Youth Church</p>
+                    <p className="auth-footer">Petra Church CRM · Petra Church</p>
                 </div>
             </main>
         </>

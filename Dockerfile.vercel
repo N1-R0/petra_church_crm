@@ -38,6 +38,6 @@ ENV PORT=80 \
     LOG_CHANNEL=stderr \
     SESSION_DRIVER=database \
     CACHE_STORE=database \
-    QUEUE_CONNECTION=sync
+    QUEUE_CONNECTION=database
 USER www-data
 CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]

@@ -18,7 +18,7 @@ class OtpChallengeMail extends Mailable
 
     public function build(): self
     {
-        return $this->subject('Your MFM Youth Church CRM sign-in code')
+        return $this->subject('Your Petra Church CRM sign-in code')
             ->markdown('emails.otp-challenge', [
                 'otp' => $this->otp,
                 'expiresInMinutes' => 5,

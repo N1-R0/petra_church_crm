@@ -2,28 +2,20 @@
 
 ## Before deployment
 
-- [ ] Replace the demo church name and fictional seed records.
-- [ ] Use a pooled, TLS-enabled PostgreSQL connection.
+- [ ] Verify `/images/petra-logo.png` is present in `public/images/petra-logo.png`.
+- [ ] Confirm `APP_NAME="Petra Church CRM"` and `APP_ORGANIZATION_NAME` in production environment variables.
+- [ ] Set `FEATURE_GIVING=true` (and optional `GIVING_PRIVACY_THRESHOLD=5`, `PASTOR_AGGREGATE_GIVING_ACCESS=false`).
+- [ ] Use a pooled, TLS-enabled Supabase PostgreSQL connection (`DB_SSLMODE=require`).
 - [ ] Generate separate `APP_KEY` values for Preview and Production.
 - [ ] Set `APP_DEBUG=false` and `LOG_CHANNEL=stderr`.
-- [ ] Run `composer test`, `npm run build`, and `./vendor/bin/pint --test`.
-- [ ] Run `php artisan migrate --force` once in a controlled release step.
-- [ ] Seed the first administrator using a long random password; rotate it after first login.
-- [ ] Confirm the Vercel `/health` endpoint.
+- [ ] Run `php artisan test`, `npm run build`, and `php vendor/bin/pint --test`.
+- [ ] Run `php artisan migrate --force` once in a controlled release step after verifying a fresh database backup.
+- [ ] Seed `ContributionTypeSeeder` (`php artisan db:seed --class=ContributionTypeSeeder --force`).
+- [ ] Confirm the Vercel `/health` endpoint returns `"service": "Petra Church CRM"`.
 
-## Security and privacy
+## Security, Giving & Privacy Governance
 
-- [ ] Define who may access giving, communications, and pastoral notes.
-- [ ] Review data-retention and deletion requirements.
-- [ ] Add MFA/SSO before broad staff rollout if required by policy.
-- [ ] Add bot protection to public check-in for high-risk or internet-wide use.
-- [ ] Configure database backups and test restoration.
-- [ ] Review audit logs and alerting.
-- [ ] Never use real member data in Preview deployments.
-
-## Operations
-
-- [ ] Use object storage for future uploads; never rely on the container filesystem.
-- [ ] Use a durable external queue for bulk email/SMS.
-- [ ] Call scheduled tasks through authenticated Vercel Cron endpoints.
-- [ ] Monitor database connection counts, error rate, and function duration.
+- [ ] Review and approve the `Giving and Contribution Tracking` DPIA entry (`DRAFT – REQUIRES ORGANIZATIONAL REVIEW`) in `/privacy`.
+- [ ] Confirm explicit assignment of `finance` role or granular `giving_permissions` before granting named donor reconciliation (`access_named_donor_reconciliation`).
+- [ ] Verify Mailtrap or production transactional SMTP credentials (`MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`) via environment variables.
+- [ ] Never use real member or giving data in Preview deployments.

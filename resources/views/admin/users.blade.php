@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User administration</title>
+    <title>User Administration · Petra Church CRM</title>
 </head>
 <body>
     <h1>User administration</h1>

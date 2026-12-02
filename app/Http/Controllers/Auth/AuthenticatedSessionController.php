@@ -37,11 +37,12 @@ class AuthenticatedSessionController extends Controller
         }
 
         $request->session()->regenerate();
+        $user->update(['last_login_at' => now()]);
 
-        return redirect()->intended(route('dashboard'));
+        return redirect()->intended($user->role === 'member' ? '/portal' : route('dashboard'));
     }
 
-    public function otpChallenge(Request $request): Response
+    public function otpChallenge(Request $request): Response|RedirectResponse
     {
         $userId = $request->session()->get('login_otp_user_id');
         $user = $userId ? User::find($userId) : null;
@@ -94,7 +95,7 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerate();
         $user->update(['last_login_at' => now()]);
 
-        return redirect()->intended(route('dashboard'));
+        return redirect()->intended($user->role === 'member' ? '/portal' : route('dashboard'));
     }
 
     public function resendOtp(Request $request): RedirectResponse

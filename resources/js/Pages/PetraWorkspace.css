@@ -1,0 +1,1206 @@
+/*
+ * Petra member, portal, and giving workspace
+ * Scoped to the eight redesigned pages so the rest of the application remains unchanged.
+ */
+
+.petra-workspace {
+    --workspace-radius-lg: 18px;
+    --workspace-radius-md: 14px;
+    --workspace-shadow: 0 16px 42px rgba(10, 10, 10, 0.055);
+    --workspace-shadow-hover: 0 20px 46px rgba(10, 10, 10, 0.09);
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+}
+
+.dark .petra-workspace {
+    --workspace-shadow: 0 18px 44px rgba(0, 0, 0, 0.3);
+    --workspace-shadow-hover: 0 22px 52px rgba(0, 0, 0, 0.42);
+}
+
+/* Page introductions */
+.petra-workspace > .page-heading,
+.petra-workspace .workspace-hero {
+    position: relative;
+    overflow: hidden;
+    align-items: center;
+    margin: 0;
+    padding: clamp(22px, 3vw, 34px);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--brand-primary);
+    border-radius: var(--workspace-radius-lg);
+    background:
+        radial-gradient(circle at 92% 12%, color-mix(in srgb, var(--brand-primary) 7%, transparent) 0, transparent 34%),
+        var(--surface);
+    box-shadow: var(--workspace-shadow);
+}
+
+.petra-workspace > .page-heading::after,
+.petra-workspace .workspace-hero::after {
+    position: absolute;
+    right: -70px;
+    bottom: -95px;
+    width: 210px;
+    height: 210px;
+    border: 1px solid color-mix(in srgb, var(--brand-primary) 12%, transparent);
+    border-radius: 50%;
+    content: '';
+    pointer-events: none;
+}
+
+.petra-workspace > .page-heading > *,
+.petra-workspace .workspace-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.petra-workspace .page-heading h2,
+.petra-workspace .workspace-hero h2 {
+    max-width: 780px;
+    margin: 0;
+    font-size: clamp(1.8rem, 3vw, 2.65rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+}
+
+.petra-workspace .page-heading p:last-child,
+.petra-workspace .workspace-hero-copy > p:last-child {
+    max-width: 780px;
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+}
+
+.petra-workspace .eyebrow {
+    margin-bottom: 9px;
+    color: var(--text);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+}
+
+.petra-workspace .action-row,
+.petra-workspace .profile-actions,
+.petra-workspace .workspace-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.petra-workspace .page-heading > .action-row {
+    max-width: 520px;
+}
+
+/* Controls */
+.petra-workspace .btn {
+    min-height: 42px;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    box-shadow: none;
+}
+
+.petra-workspace .btn-primary {
+    border-color: var(--brand-primary);
+}
+
+.petra-workspace .btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--brand-primary) 16%, transparent);
+}
+
+.petra-workspace .btn-secondary:hover:not(:disabled),
+.petra-workspace .btn-ghost:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.petra-workspace .btn-xs {
+    min-height: 32px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.72rem;
+}
+
+.petra-workspace .text-link {
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--text) 35%, transparent);
+    text-underline-offset: 4px;
+}
+
+.petra-workspace .text-link:hover {
+    text-decoration-color: var(--text);
+}
+
+/* Surfaces */
+.petra-workspace .card,
+.petra-workspace .panel {
+    min-width: 0;
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--workspace-radius-lg);
+    background: var(--surface);
+    box-shadow: var(--workspace-shadow);
+}
+
+.petra-workspace .card,
+.petra-workspace .panel {
+    padding: clamp(18px, 2.2vw, 24px);
+}
+
+.petra-workspace .card:hover,
+.petra-workspace .panel:hover {
+    border-color: color-mix(in srgb, var(--text) 18%, var(--line));
+}
+
+.petra-workspace .panel-header,
+.petra-workspace .card-head,
+.petra-workspace .section-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.petra-workspace .panel-header h2,
+.petra-workspace .card-head h3,
+.petra-workspace .section-heading h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.35;
+}
+
+.petra-workspace .panel-header p,
+.petra-workspace .card-head p {
+    margin-bottom: 0;
+}
+
+.petra-workspace .subpanel,
+.petra-workspace .workspace-note {
+    padding: 15px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--workspace-radius-md);
+    background: var(--surface-2);
+}
+
+.petra-workspace .workspace-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.petra-workspace .workspace-note svg {
+    flex: 0 0 18px;
+    margin-top: 1px;
+}
+
+.petra-workspace .muted-line {
+    color: var(--muted);
+    font-size: 0.79rem;
+    line-height: 1.55;
+}
+
+.petra-workspace .empty-line {
+    margin: 0;
+    padding: 22px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    background: var(--surface-2);
+    color: var(--muted);
+    text-align: center;
+}
+
+.petra-workspace .empty-state,
+.petra-workspace .empty {
+    min-height: 210px;
+    padding: 38px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+    background: var(--surface-2);
+    color: var(--muted);
+    text-align: center;
+}
+
+.petra-workspace .empty-state h3,
+.petra-workspace .empty strong {
+    margin: 0;
+    color: var(--text);
+}
+
+.petra-workspace .empty-state p,
+.petra-workspace .empty p {
+    max-width: 540px;
+    margin: 0;
+}
+
+/* Metrics */
+.petra-workspace .stat-grid,
+.petra-workspace .kpi-grid,
+.petra-workspace .workspace-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0;
+}
+
+.petra-workspace .stat-card,
+.petra-workspace .kpi,
+.petra-workspace .workspace-metric {
+    position: relative;
+    min-height: 150px;
+    overflow: hidden;
+    padding: 20px;
+    border-radius: 16px;
+}
+
+.petra-workspace .stat-card::before,
+.petra-workspace .kpi::before,
+.petra-workspace .workspace-metric::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--brand-primary);
+    content: '';
+}
+
+.petra-workspace .stat-card p,
+.petra-workspace .kpi span,
+.petra-workspace .workspace-metric-label {
+    color: var(--muted) !important;
+    font-size: 0.68rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.09em !important;
+    text-transform: uppercase !important;
+}
+
+.petra-workspace .stat-card strong,
+.petra-workspace .kpi strong,
+.petra-workspace .workspace-metric-value {
+    margin: 14px 0 7px !important;
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(1.35rem, 2vw, 1.75rem) !important;
+    line-height: 1.15;
+    letter-spacing: -0.045em !important;
+    white-space: normal;
+}
+
+.petra-workspace .stat-card small,
+.petra-workspace .kpi small,
+.petra-workspace .workspace-metric-hint {
+    color: var(--muted) !important;
+    font-size: 0.72rem !important;
+}
+
+.petra-workspace .kpi i {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+/* Content grids */
+.petra-workspace .split-grid,
+.petra-workspace .dashboard-grid,
+.petra-workspace .profile-grid,
+.petra-workspace .workspace-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0;
+}
+
+.petra-workspace .profile-grid {
+    grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+}
+
+/* Tabs are functional content controls, not module navigation. */
+.petra-workspace > .tabs {
+    position: sticky;
+    top: 82px;
+    z-index: 12;
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 7px;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    box-shadow: 0 8px 24px rgba(10, 10, 10, 0.05);
+    backdrop-filter: blur(14px);
+}
+
+.petra-workspace > .tabs button {
+    min-height: 38px;
+    padding: 8px 13px;
+    border: 0;
+    border-radius: 9px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    white-space: nowrap;
+}
+
+.petra-workspace > .tabs button:hover {
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+.petra-workspace > .tabs button.active {
+    border: 0;
+    background: var(--brand-primary);
+    color: var(--surface);
+}
+
+/* Lists and badges */
+.petra-workspace .stack-list,
+.petra-workspace .activity-list {
+    display: grid;
+    gap: 0;
+}
+
+.petra-workspace .list-row,
+.petra-workspace .activity-list > a,
+.petra-workspace .activity-list > .static {
+    min-width: 0;
+    padding: 13px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border-top: 1px solid var(--line);
+}
+
+.petra-workspace .stack-list > :first-child,
+.petra-workspace .activity-list > :first-child,
+.petra-workspace .list-row:first-child {
+    border-top: 0;
+}
+
+.petra-workspace .list-row > div,
+.petra-workspace .activity-list > * > div {
+    min-width: 0;
+}
+
+.petra-workspace .list-row span,
+.petra-workspace .activity-list small {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 0.76rem;
+}
+
+.petra-workspace .badge {
+    max-width: 100%;
+    padding: 5px 9px;
+    border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+    border-radius: 999px;
+    font-size: 0.66rem;
+    letter-spacing: 0.025em;
+}
+
+/* Charts */
+.petra-workspace .bar-chart {
+    height: 248px;
+    padding-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(26px, 1fr));
+    align-items: end;
+    gap: clamp(5px, 1vw, 11px);
+}
+
+.petra-workspace .bar-column {
+    height: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    align-items: end;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 0.66rem;
+    text-align: center;
+}
+
+.petra-workspace .bar-track {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    border-radius: 8px 8px 4px 4px;
+    background: var(--surface-2);
+}
+
+.petra-workspace .bar-fill {
+    width: 100%;
+    min-height: 4px;
+    border-radius: 7px 7px 2px 2px;
+    background: var(--brand-primary);
+    transition: height 0.35s ease;
+}
+
+.petra-workspace .progress-track {
+    height: 8px;
+    margin-top: 14px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--muted) 18%, transparent);
+}
+
+.petra-workspace .progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--brand-primary);
+}
+
+/* Tables and directory */
+.petra-workspace .table-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.petra-workspace .table-card .directory-table-header {
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.petra-workspace .table-wrap {
+    overflow: auto;
+}
+
+.petra-workspace table {
+    min-width: 760px;
+}
+
+.petra-workspace th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 12px 16px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 0.66rem;
+    letter-spacing: 0.09em;
+}
+
+.petra-workspace td {
+    padding: 15px 16px;
+    font-size: 0.82rem;
+}
+
+.petra-workspace tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.petra-workspace tbody tr:hover {
+    background: color-mix(in srgb, var(--surface-2) 75%, transparent);
+}
+
+.petra-workspace code {
+    padding: 3px 6px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.72rem;
+    overflow-wrap: anywhere;
+}
+
+.petra-workspace .member-cell strong,
+.petra-workspace .member-cell small {
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.petra-workspace .row-action {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: var(--muted);
+}
+
+.petra-workspace .row-action:hover {
+    border-color: var(--line);
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+.petra-workspace .pagination {
+    padding: 15px 20px;
+    border-top: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface-2) 55%, var(--surface));
+}
+
+.petra-workspace .directory-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.petra-workspace .directory-summary strong {
+    color: var(--text);
+    font-size: 1.15rem;
+}
+
+.petra-workspace .filters {
+    grid-template-columns: minmax(240px, 1fr) repeat(2, minmax(150px, 210px)) auto;
+    gap: 10px;
+    margin: 0;
+    padding: 14px;
+    box-shadow: var(--workspace-shadow);
+}
+
+.petra-workspace .filters select,
+.petra-workspace .search-input {
+    height: 44px;
+    border-radius: 10px;
+}
+
+.petra-workspace .mobile-member-list,
+.petra-workspace .mobile-card-list {
+    display: none;
+}
+
+/* Forms */
+.petra-workspace .form-stack,
+.petra-workspace .member-form {
+    display: grid;
+    gap: 18px;
+}
+
+.petra-workspace .form-grid,
+.petra-workspace .form-grid-2,
+.petra-workspace .form-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.petra-workspace .form-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.petra-workspace .form-stack > label,
+.petra-workspace .form-grid-2 > label,
+.petra-workspace .form-grid-3 > label,
+.petra-workspace .field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: var(--text);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.petra-workspace input:not([type='checkbox']):not([type='radio']):not([type='file']),
+.petra-workspace select,
+.petra-workspace textarea,
+.petra-workspace .input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    outline: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.petra-workspace textarea,
+.petra-workspace .textarea {
+    min-height: 92px;
+    resize: vertical;
+}
+
+.petra-workspace input:hover,
+.petra-workspace select:hover,
+.petra-workspace textarea:hover,
+.petra-workspace .input:hover {
+    border-color: color-mix(in srgb, var(--text) 34%, var(--line));
+}
+
+.petra-workspace input:focus,
+.petra-workspace select:focus,
+.petra-workspace textarea:focus,
+.petra-workspace .input:focus {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px var(--brand-focus);
+}
+
+.petra-workspace input:disabled,
+.petra-workspace select:disabled,
+.petra-workspace textarea:disabled {
+    background: var(--surface-2);
+    color: var(--muted);
+}
+
+.petra-workspace .form-actions {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.petra-workspace .toolbar {
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-2);
+}
+
+.petra-workspace .toolbar input,
+.petra-workspace .toolbar select {
+    width: auto;
+    min-width: 150px;
+    flex: 1 1 150px;
+    background: var(--surface);
+}
+
+.petra-workspace .check {
+    min-height: 52px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface-2);
+    color: var(--text) !important;
+    font-weight: 600;
+}
+
+.petra-workspace .check input {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    margin-top: 2px;
+    accent-color: var(--brand-primary);
+}
+
+.petra-workspace .preference-list {
+    max-width: 680px;
+    display: grid;
+    gap: 10px;
+}
+
+/* Member form and profile */
+.petra-workspace .back {
+    width: fit-content;
+    margin: 0;
+    padding: 7px 10px;
+    border-radius: 8px;
+}
+
+.petra-workspace .back:hover {
+    background: var(--surface-2);
+}
+
+.member-form-workspace .member-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+}
+
+.member-form-workspace .member-form > .card:first-child,
+.member-form-workspace .member-form > .card:last-of-type,
+.member-form-workspace .member-form > .form-actions {
+    grid-column: 1 / -1;
+}
+
+.member-form-workspace .member-form > .form-actions {
+    position: sticky;
+    bottom: 14px;
+    z-index: 8;
+    padding: 13px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    box-shadow: 0 12px 34px rgba(10, 10, 10, 0.12);
+    backdrop-filter: blur(12px);
+}
+
+.petra-workspace .passport-upload-row {
+    padding: 18px;
+    border: 1px dashed color-mix(in srgb, var(--text) 25%, var(--line));
+    border-radius: 14px;
+    background: var(--surface-2);
+}
+
+.petra-workspace .avatar {
+    border-radius: 12px;
+}
+
+.petra-workspace .avatar-xl {
+    width: 92px;
+    height: 92px;
+    flex-basis: 92px;
+    border: 3px solid var(--surface);
+    border-radius: 20px;
+    box-shadow: 0 0 0 1px var(--line), 0 10px 24px rgba(10, 10, 10, 0.14);
+}
+
+.member-profile-workspace .profile-hero {
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.member-profile-workspace .gold-line {
+    height: 5px;
+    background: var(--brand-primary);
+}
+
+.member-profile-workspace .profile-body {
+    padding: clamp(22px, 3vw, 32px);
+    align-items: center;
+}
+
+.member-profile-workspace .profile-copy h2 {
+    font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+}
+
+.member-profile-workspace .contact-row {
+    gap: 9px;
+}
+
+.member-profile-workspace .contact-row span {
+    min-height: 34px;
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface-2);
+}
+
+.member-profile-workspace .details {
+    gap: 12px;
+}
+
+.member-profile-workspace .details > div {
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface-2);
+}
+
+.member-profile-workspace .details dd {
+    overflow-wrap: anywhere;
+}
+
+.member-profile-workspace .mini-stats div {
+    border: 1px solid var(--line);
+}
+
+/* Receipt and statement documents */
+.receipt-workspace .document-shell,
+.statement-workspace .document-shell {
+    width: min(900px, 100%);
+    margin: 0 auto;
+    padding: clamp(22px, 4vw, 38px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: var(--workspace-shadow);
+}
+
+.statement-workspace .document-shell {
+    width: 100%;
+}
+
+.petra-workspace .document-brand {
+    padding-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.petra-workspace .document-brand-main {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.petra-workspace .document-logo {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #000;
+}
+
+.petra-workspace .document-brand h2 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.petra-workspace .document-brand p {
+    margin: 3px 0 0;
+}
+
+.petra-workspace .document-total {
+    padding: 32px 20px;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+}
+
+.petra-workspace .document-total strong {
+    display: block;
+    margin: 8px 0 4px;
+    font-size: clamp(2rem, 5vw, 3rem);
+    letter-spacing: -0.05em;
+}
+
+.petra-workspace .detail-list {
+    margin: 20px 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.petra-workspace .detail-list > div {
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface-2);
+}
+
+.petra-workspace .detail-list dt {
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.petra-workspace .detail-list dd {
+    margin: 5px 0 0;
+    color: var(--text);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.petra-workspace .document-summary {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.petra-workspace .document-section {
+    margin-top: 26px;
+}
+
+.petra-workspace .document-section-title {
+    margin: 0 0 10px;
+    font-size: 0.9rem;
+}
+
+/* Modals */
+.petra-workspace .modal-backdrop {
+    padding: 20px;
+    background: rgba(5, 5, 5, 0.66);
+    backdrop-filter: blur(5px);
+}
+
+.petra-workspace .modal-card,
+.petra-workspace .modal {
+    width: min(620px, 100%);
+    max-height: min(860px, 92vh);
+    padding: 24px;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.3);
+}
+
+.petra-workspace .modal-card > h2 {
+    margin: 0 0 8px;
+    font-size: 1.3rem;
+}
+
+/* Responsive layouts */
+@media (max-width: 1180px) {
+    .petra-workspace .stat-grid,
+    .petra-workspace .kpi-grid,
+    .petra-workspace .workspace-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .petra-workspace .form-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .petra-workspace .filters {
+        grid-template-columns: minmax(220px, 1fr) repeat(2, minmax(140px, 180px));
+    }
+
+    .petra-workspace .filters .btn {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 900px) {
+    .petra-workspace > .page-heading,
+    .petra-workspace .workspace-hero {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .petra-workspace .page-heading > .action-row,
+    .petra-workspace .workspace-actions {
+        max-width: none;
+        justify-content: flex-start;
+    }
+
+    .petra-workspace .split-grid,
+    .petra-workspace .dashboard-grid,
+    .petra-workspace .profile-grid,
+    .petra-workspace .workspace-grid-2,
+    .member-form-workspace .member-form {
+        grid-template-columns: 1fr;
+    }
+
+    .member-form-workspace .member-form > * {
+        grid-column: 1;
+    }
+
+    .member-profile-workspace .profile-body {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .member-profile-workspace .profile-copy {
+        flex: 1 1 320px;
+    }
+
+    .member-profile-workspace .profile-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 720px) {
+    .petra-workspace {
+        gap: 14px;
+    }
+
+    .petra-workspace > .page-heading,
+    .petra-workspace .workspace-hero,
+    .petra-workspace .card,
+    .petra-workspace .panel {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .petra-workspace > .tabs {
+        top: 66px;
+        margin-inline: -2px;
+    }
+
+    .petra-workspace .stat-grid,
+    .petra-workspace .kpi-grid,
+    .petra-workspace .workspace-metrics,
+    .petra-workspace .form-grid,
+    .petra-workspace .form-grid-2,
+    .petra-workspace .form-grid-3,
+    .petra-workspace .document-summary,
+    .petra-workspace .detail-list {
+        grid-template-columns: 1fr;
+    }
+
+    .petra-workspace .stat-card,
+    .petra-workspace .kpi,
+    .petra-workspace .workspace-metric {
+        min-height: 128px;
+    }
+
+    .petra-workspace .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .petra-workspace .filters .btn {
+        grid-column: auto;
+    }
+
+    .petra-workspace .desktop-table-only,
+    .member-directory-workspace .table-wrap {
+        display: none;
+    }
+
+    .petra-workspace .mobile-card-list,
+    .petra-workspace .mobile-member-list {
+        display: grid;
+        gap: 10px;
+    }
+
+    .petra-workspace .mobile-record-card,
+    .petra-workspace .mobile-member-card {
+        padding: 15px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+    }
+
+    .member-directory-workspace .mobile-member-list {
+        padding: 12px;
+    }
+
+    .petra-workspace .pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .petra-workspace .bar-chart {
+        height: 210px;
+        overflow-x: auto;
+        grid-template-columns: repeat(12, minmax(34px, 1fr));
+    }
+
+    .petra-workspace .panel-header,
+    .petra-workspace .card-head,
+    .petra-workspace .document-brand {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .petra-workspace .action-row,
+    .petra-workspace .workspace-actions {
+        width: 100%;
+    }
+
+    .petra-workspace .page-heading .btn,
+    .petra-workspace .workspace-actions .btn {
+        flex: 1 1 180px;
+    }
+
+    .petra-workspace .toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .petra-workspace .toolbar input,
+    .petra-workspace .toolbar select,
+    .petra-workspace .toolbar .btn {
+        width: 100%;
+        flex: none;
+    }
+
+    .petra-workspace .passport-upload-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .member-form-workspace .member-form > .form-actions {
+        bottom: 8px;
+    }
+
+    .member-profile-workspace .contact-row {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .member-profile-workspace .contact-row span {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .petra-workspace .page-heading h2,
+    .petra-workspace .workspace-hero h2 {
+        font-size: 1.65rem;
+    }
+
+    .petra-workspace .page-heading .btn,
+    .petra-workspace .workspace-actions .btn,
+    .petra-workspace .profile-actions .btn {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+
+    .petra-workspace .mini-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Clean printable financial documents */
+@media print {
+    .receipt-workspace > .page-heading,
+    .statement-workspace > .page-heading,
+    .statement-workspace > .panel:first-of-type,
+    .app-footer,
+    .sidebar,
+    .topbar {
+        display: none !important;
+    }
+
+    .main {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    .content {
+        max-width: none !important;
+        padding: 0 !important;
+    }
+
+    .receipt-workspace,
+    .statement-workspace {
+        display: block;
+    }
+
+    .receipt-workspace .document-shell,
+    .statement-workspace .document-shell {
+        width: 100%;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .receipt-workspace .badge,
+    .statement-workspace .badge {
+        border: 1px solid #777;
+        color: #111 !important;
+        background: #fff !important;
+    }
+
+    .statement-workspace .table-wrap {
+        overflow: visible;
+    }
+
+    .statement-workspace table {
+        min-width: 0;
+    }
+}

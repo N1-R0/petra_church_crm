@@ -1,17 +1,18 @@
 import { Head, Link } from '@inertiajs/react';
 import { CalendarCheck, Church, HeartHandshake, TrendingUp, UserPlus, Users } from 'lucide-react';
 import AppLayout from '@/Layouts/AppLayout';
-import { Badge, Card, date, money } from '@/Components/UI';
+import { Badge, Card, date, formatNaira } from '@/Components/UI';
 import Bars from '@/Components/Chart';
 
 type Props = {
     showDonations: boolean;
+    financeOperationalStatus?: string | null;
     metrics: {
         members: number;
         activeMembers: number;
         newThisMonth: number;
         attendanceRate: number;
-        givingYtd: number;
+        givingYtd: number | null;
     };
     membershipTrend: { label: string; value: number }[];
     donationTrend: { label: string; value: number }[];
@@ -25,8 +26,8 @@ export default function Dashboard(p: Props) {
         ['Active members', p.metrics.activeMembers, HeartHandshake, 'Currently connected'],
         ['New this month', p.metrics.newThisMonth, UserPlus, 'First-time members'],
         ['30-day engagement', `${p.metrics.attendanceRate}%`, CalendarCheck, 'Unique active attendees'],
-        ...(p.showDonations
-            ? [['Giving this year', money(p.metrics.givingYtd), TrendingUp, 'Completed donations'] as const]
+        ...(p.showDonations && p.metrics.givingYtd !== null
+            ? [['Verified giving YTD', formatNaira(p.metrics.givingYtd), TrendingUp, 'Verified NGN contributions'] as const]
             : []),
     ] as const;
 
@@ -37,7 +38,7 @@ export default function Dashboard(p: Props) {
                 <div>
                     <p className="eyebrow">MINISTRY OVERVIEW</p>
                     <h2>Church health at a glance</h2>
-                    <p>Monitor people and participation from one trusted workspace.</p>
+                    <p>Monitor people, participation, and stewardship from one trusted Petra workspace.</p>
                 </div>
                 <Link className="btn btn-primary" href="/members/create"><UserPlus /> Add member</Link>
             </div>
@@ -64,10 +65,10 @@ export default function Dashboard(p: Props) {
                 {p.showDonations && (
                     <Card className="chart-card">
                         <div className="card-head">
-                            <div><p className="eyebrow">GENEROSITY</p><h3>Donation trend</h3></div>
-                            <Badge>USD</Badge>
+                            <div><p className="eyebrow">STEWARDSHIP</p><h3>Verified giving trend</h3></div>
+                            <Badge>NGN (₦)</Badge>
                         </div>
-                        <Bars data={p.donationTrend} format={(value) => value ? `$${Math.round(value)}` : '$0'} />
+                        <Bars data={p.donationTrend} format={(value) => value ? formatNaira(value) : '₦0.00'} />
                     </Card>
                 )}
                 <Card>

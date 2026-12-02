@@ -5,6 +5,8 @@ import AppLayout from "@/Layouts/AppLayout";
 import { Button, Card, Field, Input, Select, Textarea } from "@/Components/UI";
 import type { Member } from "@/types";
 
+import '../PetraWorkspace.css';
+
 type Option = { id: string; name: string };
 type Props = {
   member: (Member & { ministry_groups?: Option[] }) | null;
@@ -105,6 +107,7 @@ export default function Form({ member, households, ministryGroups }: Props) {
   const selectedYouthChurch = form.data.ministry_group_ids[0] ?? "";
   return (
     <AppLayout title={member ? "Edit member" : "Add member"}>
+      <div className="petra-workspace member-form-workspace">
       <Head title={member ? "Edit member" : "Add member"} />
       <Link
         href={member ? `/members/${member.id}` : "/members"}
@@ -357,6 +360,7 @@ export default function Form({ member, households, ministryGroups }: Props) {
           </Button>
         </div>
       </form>
+      </div>
     </AppLayout>
   );
 }
