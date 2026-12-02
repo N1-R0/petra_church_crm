@@ -78,6 +78,10 @@ COPY --from=dependencies --chown=www-data:www-data /app /app
 
 COPY --chown=www-data:www-data Caddyfile /etc/frankenphp/Caddyfile
 
+# Remove Linux file capabilities that can prevent execution
+# in restricted container environments.
+RUN setcap -r /usr/local/bin/frankenphp 2>/dev/null || true
+
 RUN chown -R www-data:www-data \
     /config/caddy \
     /data/caddy \
